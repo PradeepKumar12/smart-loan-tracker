@@ -245,7 +245,7 @@ Before coding:
 4. If there are uncommitted user changes, or a prerequisite is missing, report it and wait.
 
 While coding:
-5. Work on feature/phase-N-short-name, branched from development. If there is no Git repository or development branch, ask before creating one. The stable branch is master.
+5. Always work directly on the development branch for all project phases.Do not create or switch to feature/* or phase-specific branches.If the Git repository or development branch does not exist, ask before creating it. The master branch is the stable branch and must not be modified directly.
 6. Preserve working code. Write real logic, no placeholders.
 
 After coding:
