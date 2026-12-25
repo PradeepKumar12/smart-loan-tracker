@@ -27,12 +27,3 @@ Then stop.
 ## How to check it yourself
 - Add, edit and delete a test loan.
 - A negative amount, or an End Date before the Start Date, should be rejected.
-
-## Commit when everything works
-```text
-Show me git status and a diff summary. Then commit Phase 4 on its feature branch. Do not push or merge.
-```
-After committing, if you are satisfied:
-```text
-Merge this feature branch into development. Do not push.
-```

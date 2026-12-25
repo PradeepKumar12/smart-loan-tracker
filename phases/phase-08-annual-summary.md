@@ -26,11 +26,3 @@ Then stop.
 ## How to check it yourself
 - Entries for 31 March and 1 April should appear in the correct financial year.
 
-## Commit when everything works
-```text
-Show me git status and a diff summary. Then commit Phase 8 on its feature branch. Do not push or merge.
-```
-After committing, if you are satisfied:
-```text
-Merge this feature branch into development. Do not push.
-```

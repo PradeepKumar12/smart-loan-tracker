@@ -22,12 +22,3 @@ Do not push or deploy. Report anything you could not verify.
 
 ## How to check it yourself
 - Set up the app in a new folder by following only the README.
-
-## Commit when everything works
-```text
-Show me git status and a diff summary. Then commit Phase 12 on its feature branch. Do not push or merge.
-```
-After committing, if you are satisfied:
-```text
-Merge this feature branch into development. Do not push.
-```

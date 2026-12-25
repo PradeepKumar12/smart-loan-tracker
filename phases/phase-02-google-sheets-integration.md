@@ -29,12 +29,3 @@ Tell me how to set the environment variables on my OS. Never print the key file.
 ## How to check it yourself
 - Set the environment variables and start the app.
 - A wrong Sheet ID should give a clear error, and the key must not appear in logs.
-
-## Commit when everything works
-```text
-Show me git status and a diff summary. Then commit Phase 2 on its feature branch. Do not push or merge.
-```
-After committing, if you are satisfied:
-```text
-Merge this feature branch into development. Do not push.
-```

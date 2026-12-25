@@ -24,12 +24,3 @@ List anything you could not check visually. Then stop.
 
 ## How to check it yourself
 - Open every page at phone and desktop sizes.
-
-## Commit when everything works
-```text
-Show me git status and a diff summary. Then commit Phase 9 on its feature branch. Do not push or merge.
-```
-After committing, if you are satisfied:
-```text
-Merge this feature branch into development. Do not push.
-```

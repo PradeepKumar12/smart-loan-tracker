@@ -22,7 +22,17 @@ The application manages personal loans, EMIs and EMI payments, credit cards, mon
 5. Money is BigDecimal in Java. Never float or double. In JavaScript do no money arithmetic; the backend calculates and React only formats.
 6. Never overwrite, delete or invent real financial records. Never generate sample data in any spreadsheet. Synthetic fixtures inside automated tests are allowed.
 7. Never commit credentials, service account JSON or .env files.
-8. Never push, merge, force push, delete a branch or open a PR without explicit approval.
+8. All project phases must be implemented directly on the existing development branch.
+  - Never create, switch, merge or delete Git branches.
+  - Never execute git add, git commit, git push, git merge,
+    git reset, git rebase or git cherry-pick.
+  - Never force push or create a pull request.
+  - All Git staging, commits, pushes and merges must be
+    performed manually by the user only.
+  - After completing each phase, suggest a professional
+    Git commit message without executing any Git write commands.
+  - Read-only Git commands such as git status, git diff,
+    git log and git branch --show-current are allowed.
 9. Never claim a command, test or PR succeeded unless you ran it and saw the result.
 10. If a requirement is ambiguous or two rules conflict, ask before coding.
 
@@ -245,15 +255,44 @@ Before coding:
 4. If there are uncommitted user changes, or a prerequisite is missing, report it and wait.
 
 While coding:
-5. Always work directly on the development branch for all project phases.Do not create or switch to feature/* or phase-specific branches.If the Git repository or development branch does not exist, ask before creating it. The master branch is the stable branch and must not be modified directly.
+5. Before implementing any phase:
+   - Verify the current Git branch using `git branch --show-current`.
+   - The current branch must be `development`.
+   - Implement all project phases directly on the existing `development` branch.
+   - Never create or switch to `feature/*`, phase-specific or any other Git branch.
+   - If the current branch is not `development`, stop and ask the user to switch manually.
+   - Never modify the `main` or `master` branch directly.
+   - Preserve all existing code and files.
 6. Preserve working code. Write real logic, no placeholders.
 
 After coding:
 7. Run compile, tests and frontend build (./mvnw verify ; npm test -- --run ; npm run build). If a command cannot run, say why.
 8. Fix errors you introduced.
 9. Update README.
-10. Report: files changed, decisions, commands run with results, limitations, manual steps for the user.
-11. Stop and wait. Commit only when the user asks.
+10. After completing the requested phase, report:
+    - Phase number and completion status
+    - Files created or modified
+    - Implementation summary
+    - Commands executed and their actual results
+    - Backend test results
+    - Frontend test results
+    - Frontend build results
+    - Current Git branch
+    - Git status
+    - Git diff summary
+    - Limitations or pending manual steps
+    - Suggested Git commit message
+
+11. After completing the phase:
+    - Never execute `git add`.
+    - Never execute `git commit`.
+    - Never execute `git push`.
+    - Never execute `git merge`.
+    - Never create or switch branches.
+    - Never create pull requests.
+    - Display only the suggested Git commit message for the user to copy and execute manually.
+    - Stop and wait for the user's next instruction.
+    - Never automatically start another phase.
 
 # START
 

@@ -30,12 +30,3 @@ Then stop.
 ## How to check it yourself
 - On a loan with an EMI of 10000, pay 4000 (PARTIAL), then 6000 (PAID).
 - Any further payment for that month should be rejected.
-
-## Commit when everything works
-```text
-Show me git status and a diff summary. Then commit Phase 5 on its feature branch. Do not push or merge.
-```
-After committing, if you are satisfied:
-```text
-Merge this feature branch into development. Do not push.
-```

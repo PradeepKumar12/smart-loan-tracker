@@ -28,11 +28,3 @@ Never create sample records. Then stop.
 - Check the tabs and header order in the test spreadsheet.
 - Change one header on purpose. The app should show an error and leave the data unchanged.
 
-## Commit when everything works
-```text
-Show me git status and a diff summary. Then commit Phase 3 on its feature branch. Do not push or merge.
-```
-After committing, if you are satisfied:
-```text
-Merge this feature branch into development. Do not push.
-```

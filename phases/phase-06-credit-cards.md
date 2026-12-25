@@ -28,12 +28,3 @@ Then stop.
 ## How to check it yourself
 - Add a test card and bill, then pay it in two parts. The bill should be counted once.
 - Entering a full card number in Notes should be rejected.
-
-## Commit when everything works
-```text
-Show me git status and a diff summary. Then commit Phase 6 on its feature branch. Do not push or merge.
-```
-After committing, if you are satisfied:
-```text
-Merge this feature branch into development. Do not push.
-```
