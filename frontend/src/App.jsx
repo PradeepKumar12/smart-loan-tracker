@@ -22,6 +22,9 @@ import SettingsIcon from '@mui/icons-material/Settings'
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
 import theme from './theme'
 import { ThemeProvider } from '@mui/material/styles'
+import LoansPage from './pages/LoansPage'
+import AddLoanPage from './pages/AddLoanPage'
+import LoanDetailsPage from './pages/LoanDetailsPage'
 
 const drawerWidth = 256
 
@@ -119,7 +122,9 @@ function AppShell() {
       <Box component="main" sx={{ flexGrow: 1, p: { xs: 2, md: 3 }, mt: 8 }}>
         <Routes>
           <Route path="/" element={<PlaceholderPage title="Dashboard" />} />
-          <Route path="/loans" element={<PlaceholderPage title="Loans" />} />
+          <Route path="/loans" element={<LoansPage />} />
+          <Route path="/loans/add" element={<AddLoanPage />} />
+          <Route path="/loans/:id" element={<LoanDetailsPage />} />
           <Route path="/emi-payments" element={<PlaceholderPage title="EMI Payments" />} />
           <Route path="/cards" element={<PlaceholderPage title="Credit Cards" />} />
           <Route path="/card-payments" element={<PlaceholderPage title="Card Payments" />} />

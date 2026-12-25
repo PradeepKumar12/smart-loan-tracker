@@ -80,6 +80,10 @@ Phase 3 defines these tabs and exact header order:
 
 Schema initialization creates only missing tabs and missing/empty header rows. It does not create sample records. If an existing header differs, initialization stops before any write. Row mapping reports tab and row number for malformed rows, and text beginning with `=`, `+`, `-`, `@`, tab or carriage return is neutralized before spreadsheet export.
 
+## Loan API
+
+Phase 4 provides `GET`, `POST`, `PUT` and `DELETE` operations for `/api/loans` and `/api/loans/{id}`. The list endpoint supports `search`, `bank` and `status` filters. Loan validation requires positive total amount, non-negative EMI and interest, valid dates and status, confirmation for COMPLETED or PRECLOSED, and protection against deleting loans with payment records or changing schedules outside existing payment months.
+
 ## Run the backend
 
 ```powershell
