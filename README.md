@@ -88,6 +88,10 @@ Phase 4 provides `GET`, `POST`, `PUT` and `DELETE` operations for `/api/loans` a
 
 Phase 5 provides `GET`, `POST`, `PUT` and `DELETE` operations for `/api/payments` and `/api/payments/{id}`. Payments are reconciled once per `(loanId, month)` obligation, with multiple partial transactions. Stored pair status is recalculated after each change. Negative values, overpayment and out-of-schedule months are rejected, and repeated Payment IDs with identical data are idempotent.
 
+## Credit card API
+
+Phase 6 provides `GET`, `POST`, `PUT` and `DELETE` operations for `/api/cards` and `/api/cards/{id}`, plus matching operations for `/api/card-payments`. Statement and Due Dates are day-of-month values from 1 to 31. Bill amounts are reconciled once per `(cardId, month)` and support partial payments. Full card numbers are rejected in card names and notes, while credit limit is not treated as debt.
+
 ## Run the backend
 
 ```powershell
