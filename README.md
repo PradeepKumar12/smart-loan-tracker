@@ -84,6 +84,10 @@ Schema initialization creates only missing tabs and missing/empty header rows. I
 
 Phase 4 provides `GET`, `POST`, `PUT` and `DELETE` operations for `/api/loans` and `/api/loans/{id}`. The list endpoint supports `search`, `bank` and `status` filters. Loan validation requires positive total amount, non-negative EMI and interest, valid dates and status, confirmation for COMPLETED or PRECLOSED, and protection against deleting loans with payment records or changing schedules outside existing payment months.
 
+## EMI payment API
+
+Phase 5 provides `GET`, `POST`, `PUT` and `DELETE` operations for `/api/payments` and `/api/payments/{id}`. Payments are reconciled once per `(loanId, month)` obligation, with multiple partial transactions. Stored pair status is recalculated after each change. Negative values, overpayment and out-of-schedule months are rejected, and repeated Payment IDs with identical data are idempotent.
+
 ## Run the backend
 
 ```powershell

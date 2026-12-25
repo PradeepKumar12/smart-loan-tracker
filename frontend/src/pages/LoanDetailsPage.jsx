@@ -3,6 +3,7 @@ import { Alert, Box, Button, CircularProgress, Dialog, DialogActions, DialogCont
 import { useNavigate, useParams } from 'react-router-dom'
 import LoanForm from '../components/LoanForm'
 import { deleteLoan, getLoan, updateLoan } from '../services/loanApi'
+import { getPayments } from '../services/paymentApi'
 
 export default function LoanDetailsPage() {
   const { id } = useParams()
@@ -11,10 +12,14 @@ export default function LoanDetailsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [payments, setPayments] = useState([])
 
   useEffect(() => {
-    getLoan(id)
-      .then(setLoan)
+    Promise.all([getLoan(id), getPayments({ loanId: id })])
+      .then(([loanData, paymentData]) => {
+        setLoan(loanData)
+        setPayments(paymentData)
+      })
       .catch((requestError) => setError(requestError.response?.data?.message || 'Unable to load the loan.'))
       .finally(() => setLoading(false))
   }, [id])
@@ -49,6 +54,18 @@ export default function LoanDetailsPage() {
         onSubmit={submit}
         submitLabel="Update Loan"
       />
+      <Typography variant="h5" component="h2" mt={3} mb={1}>EMI Payment History</Typography>
+      {payments.length === 0 ? (
+        <Alert severity="info">No EMI payments found.</Alert>
+      ) : (
+        <Stack spacing={1}>
+          {payments.map((payment) => (
+            <Alert key={payment.id} severity={payment.status === 'PAID' ? 'success' : 'warning'}>
+              {payment.month}: Due {payment.emiDue}, Paid {payment.amountPaid}, {payment.status}
+            </Alert>
+          ))}
+        </Stack>
+      )}
       <Dialog open={confirmDelete} onClose={() => setConfirmDelete(false)}>
         <DialogTitle>Delete loan?</DialogTitle>
         <DialogContent>A loan with existing payment records cannot be deleted.</DialogContent>
