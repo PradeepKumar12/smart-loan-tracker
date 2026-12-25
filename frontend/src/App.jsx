@@ -1,0 +1,143 @@
+import { useState } from 'react'
+import {
+  AppBar,
+  Box,
+  CssBaseline,
+  Drawer,
+  IconButton,
+  List,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Toolbar,
+  Typography,
+  useMediaQuery,
+} from '@mui/material'
+import MenuIcon from '@mui/icons-material/Menu'
+import DashboardIcon from '@mui/icons-material/Dashboard'
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance'
+import CreditCardIcon from '@mui/icons-material/CreditCard'
+import AssessmentIcon from '@mui/icons-material/Assessment'
+import SettingsIcon from '@mui/icons-material/Settings'
+import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
+import theme from './theme'
+import { ThemeProvider } from '@mui/material/styles'
+
+const drawerWidth = 256
+
+const navigation = [
+  { label: 'Dashboard', path: '/', icon: <DashboardIcon /> },
+  { label: 'Loans', path: '/loans', icon: <AccountBalanceIcon /> },
+  { label: 'EMI Payments', path: '/emi-payments', icon: <AccountBalanceIcon /> },
+  { label: 'Credit Cards', path: '/cards', icon: <CreditCardIcon /> },
+  { label: 'Card Payments', path: '/card-payments', icon: <CreditCardIcon /> },
+  { label: 'Annual Summary', path: '/annual-summary', icon: <AssessmentIcon /> },
+  { label: 'Settings', path: '/settings', icon: <SettingsIcon /> },
+]
+
+function PlaceholderPage({ title }) {
+  return (
+    <Box>
+      <Typography variant="h4" component="h1" gutterBottom>
+        {title}
+      </Typography>
+      <Typography color="text.secondary">This page will be implemented in a later phase.</Typography>
+    </Box>
+  )
+}
+
+function AppShell() {
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const isDesktop = useMediaQuery(theme.breakpoints.up('md'))
+
+  const drawer = (
+    <Box>
+      <Toolbar>
+        <Typography variant="h6" component="div" fontWeight={700}>
+          Smart Loan Tracker
+        </Typography>
+      </Toolbar>
+      <List component="nav" aria-label="Main navigation">
+        {navigation.map((item) => (
+          <ListItemButton
+            key={item.path}
+            component={NavLink}
+            to={item.path}
+            onClick={() => setMobileOpen(false)}
+            sx={{
+              '&.active': {
+                bgcolor: 'primary.main',
+                color: 'primary.contrastText',
+                '& .MuiListItemIcon-root': { color: 'inherit' },
+              },
+            }}
+          >
+            <ListItemIcon sx={{ minWidth: 40 }}>{item.icon}</ListItemIcon>
+            <ListItemText primary={item.label} />
+          </ListItemButton>
+        ))}
+      </List>
+    </Box>
+  )
+
+  return (
+    <Box sx={{ display: 'flex', minHeight: '100vh' }}>
+      <CssBaseline />
+      <AppBar
+        position="fixed"
+        sx={{ zIndex: (currentTheme) => currentTheme.zIndex.drawer + 1 }}
+      >
+        <Toolbar>
+          {!isDesktop && (
+            <IconButton
+              color="inherit"
+              aria-label="Open navigation"
+              edge="start"
+              onClick={() => setMobileOpen(true)}
+              sx={{ mr: 2 }}
+            >
+              <MenuIcon />
+            </IconButton>
+          )}
+          <Typography variant="h6" noWrap component="div">
+            Finance Tracker
+          </Typography>
+        </Toolbar>
+      </AppBar>
+      <Box component="nav" sx={{ width: { md: drawerWidth }, flexShrink: { md: 0 } }}>
+        <Drawer
+          variant={isDesktop ? 'permanent' : 'temporary'}
+          open={isDesktop ? true : mobileOpen}
+          onClose={() => setMobileOpen(false)}
+          sx={{
+            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
+          }}
+        >
+          {drawer}
+        </Drawer>
+      </Box>
+      <Box component="main" sx={{ flexGrow: 1, p: { xs: 2, md: 3 }, mt: 8 }}>
+        <Routes>
+          <Route path="/" element={<PlaceholderPage title="Dashboard" />} />
+          <Route path="/loans" element={<PlaceholderPage title="Loans" />} />
+          <Route path="/emi-payments" element={<PlaceholderPage title="EMI Payments" />} />
+          <Route path="/cards" element={<PlaceholderPage title="Credit Cards" />} />
+          <Route path="/card-payments" element={<PlaceholderPage title="Card Payments" />} />
+          <Route path="/annual-summary" element={<PlaceholderPage title="Annual Summary" />} />
+          <Route path="/settings" element={<PlaceholderPage title="Settings" />} />
+          <Route path="*" element={<PlaceholderPage title="Page not found" />} />
+        </Routes>
+      </Box>
+    </Box>
+  )
+}
+
+export default function App() {
+  return (
+    <ThemeProvider theme={theme}>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </ThemeProvider>
+  )
+}
