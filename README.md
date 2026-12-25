@@ -69,6 +69,17 @@ export GOOGLE_APPLICATION_CREDENTIALS="/secure/location/service-account.json"
 - Never print or commit the key file.
 - Live spreadsheet calls require separate approval.
 
+## Spreadsheet schema
+
+Phase 3 defines these tabs and exact header order:
+
+- `Loans`: Loan ID, Loan Name, Bank, Total Amount, Monthly EMI, Start Date, End Date, Interest Rate, Loan Type, Status
+- `Payments`: Payment ID, Loan ID, Month, EMI Due, Amount Paid, Status, Payment Date, Notes
+- `Cards`: Card ID, Card Name, Bank, Credit Limit, Statement Date, Due Date
+- `Card Payments`: Payment ID, Card ID, Month, Bill Amount, Amount Paid, Status, Payment Date, Notes
+
+Schema initialization creates only missing tabs and missing/empty header rows. It does not create sample records. If an existing header differs, initialization stops before any write. Row mapping reports tab and row number for malformed rows, and text beginning with `=`, `+`, `-`, `@`, tab or carriage return is neutralized before spreadsheet export.
+
 ## Run the backend
 
 ```powershell

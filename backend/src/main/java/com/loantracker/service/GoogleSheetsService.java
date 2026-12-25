@@ -14,6 +14,11 @@ import com.google.api.services.sheets.v4.model.BatchUpdateSpreadsheetRequest;
 import com.google.api.services.sheets.v4.model.ClearValuesRequest;
 import com.google.api.services.sheets.v4.model.UpdateValuesResponse;
 import com.google.api.services.sheets.v4.model.ValueRange;
+import com.google.api.services.sheets.v4.model.Sheet;
+import com.google.api.services.sheets.v4.model.Spreadsheet;
+import com.google.api.services.sheets.v4.model.Request;
+import com.google.api.services.sheets.v4.model.AddSheetRequest;
+import com.google.api.services.sheets.v4.model.SheetProperties;
 import com.loantracker.config.GoogleSheetsConfig.GoogleSheetProperties;
 
 @Service
@@ -75,6 +80,29 @@ public class GoogleSheetsService {
                                                                                 .setDimension("ROWS")
                                                                                 .setStartIndex(rowNumber - 1)
                                                                                 .setEndIndex(rowNumber))))))
+                .execute());
+    }
+
+    public List<String> sheetTitles() throws IOException {
+        Spreadsheet spreadsheet = execute(() -> sheets.spreadsheets()
+                .get(properties.sheetId())
+                .setFields("sheets(properties(title))")
+                .execute());
+        return spreadsheet.getSheets() == null
+                ? List.of()
+                : spreadsheet.getSheets().stream()
+                        .map(Sheet::getProperties)
+                        .map(SheetProperties::getTitle)
+                        .toList();
+    }
+
+    public void addSheet(String title) throws IOException {
+        executeVoid(() -> sheets.spreadsheets().batchUpdate(
+                        properties.sheetId(),
+                        new BatchUpdateSpreadsheetRequest().setRequests(List.of(
+                                new Request().setAddSheet(
+                                        new AddSheetRequest()
+                                                .setProperties(new SheetProperties().setTitle(title))))))
                 .execute());
     }
 
