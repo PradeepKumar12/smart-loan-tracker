@@ -28,6 +28,7 @@ import LoanDetailsPage from './pages/LoanDetailsPage'
 import EMIPaymentsPage from './pages/EMIPaymentsPage'
 import CreditCardsPage from './pages/CreditCardsPage'
 import CardPaymentsPage from './pages/CardPaymentsPage'
+import DashboardPage from './pages/DashboardPage'
 
 const drawerWidth = 256
 
@@ -124,7 +125,7 @@ function AppShell() {
       </Box>
       <Box component="main" sx={{ flexGrow: 1, p: { xs: 2, md: 3 }, mt: 8 }}>
         <Routes>
-          <Route path="/" element={<PlaceholderPage title="Dashboard" />} />
+          <Route path="/" element={<DashboardPage />} />
           <Route path="/loans" element={<LoansPage />} />
           <Route path="/loans/add" element={<AddLoanPage />} />
           <Route path="/loans/:id" element={<LoanDetailsPage />} />

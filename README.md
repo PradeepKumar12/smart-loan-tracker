@@ -92,6 +92,10 @@ Phase 5 provides `GET`, `POST`, `PUT` and `DELETE` operations for `/api/payments
 
 Phase 6 provides `GET`, `POST`, `PUT` and `DELETE` operations for `/api/cards` and `/api/cards/{id}`, plus matching operations for `/api/card-payments`. Statement and Due Dates are day-of-month values from 1 to 31. Bill amounts are reconciled once per `(cardId, month)` and support partial payments. Full card numbers are rejected in card names and notes, while credit limit is not treated as debt.
 
+## Dashboard
+
+Phase 7 provides `GET /api/dashboard?month=YYYY-MM`. The dashboard reports all eight KPI values, four charts and four tables. The selected month defaults to the Asia/Kolkata current month. EMI and card calculated values are labeled in the UI. Outstanding principal is shown as Not Available. Card bills are entered as inclusive of carried-forward unpaid balance.
+
 ## Run the backend
 
 ```powershell
