@@ -3,7 +3,6 @@ import {
   Alert,
   Box,
   Button,
-  CircularProgress,
   MenuItem,
   Stack,
   TextField,
@@ -11,6 +10,8 @@ import {
 } from '@mui/material'
 import { getCards } from '../services/cardApi'
 import { createCardPayment, getCardPayments } from '../services/cardPaymentApi'
+import LoadingState from '../components/LoadingState'
+import EmptyState from '../components/EmptyState'
 
 function generatedUuid() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID()
@@ -108,7 +109,7 @@ export default function CardPaymentsPage() {
     }
   }
 
-  if (loading) return <CircularProgress aria-label="Loading card payments" />
+  if (loading) return <LoadingState label="Loading card payments" />
 
   return (
     <Box>
@@ -133,7 +134,7 @@ export default function CardPaymentsPage() {
         </Stack>
       </Box>
       {payments.length === 0 ? (
-        <Alert severity="info">No card payment history found.</Alert>
+        <EmptyState message="No card payment history found." />
       ) : (
         <Stack spacing={1}>
           {payments.map((payment) => (

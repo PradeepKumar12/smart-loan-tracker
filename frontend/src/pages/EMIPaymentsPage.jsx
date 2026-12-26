@@ -3,7 +3,6 @@ import {
   Alert,
   Box,
   Button,
-  CircularProgress,
   MenuItem,
   Stack,
   TextField,
@@ -11,6 +10,8 @@ import {
 } from '@mui/material'
 import { getLoans } from '../services/loanApi'
 import { createPayment, getPayments } from '../services/paymentApi'
+import LoadingState from '../components/LoadingState'
+import EmptyState from '../components/EmptyState'
 
 function generatedUuid() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID()
@@ -96,7 +97,7 @@ export default function EMIPaymentsPage() {
     }
   }
 
-  if (loading) return <CircularProgress aria-label="Loading EMI payments" />
+  if (loading) return <LoadingState label="Loading EMI payments" />
 
   return (
     <Box>
@@ -121,7 +122,7 @@ export default function EMIPaymentsPage() {
       </Box>
       <Button variant="outlined" onClick={() => load()} sx={{ mb: 2 }}>Refresh</Button>
       {payments.length === 0 ? (
-        <Alert severity="info">No EMI payment history found.</Alert>
+        <EmptyState message="No EMI payment history found." />
       ) : (
         <Stack spacing={1}>
           {payments.map((payment) => (

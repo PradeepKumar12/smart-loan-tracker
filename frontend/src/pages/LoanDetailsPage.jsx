@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Alert, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material'
+import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material'
 import { useNavigate, useParams } from 'react-router-dom'
 import LoanForm from '../components/LoanForm'
 import { deleteLoan, getLoan, updateLoan } from '../services/loanApi'
 import { getPayments } from '../services/paymentApi'
+import LoadingState from '../components/LoadingState'
+import EmptyState from '../components/EmptyState'
 
 export default function LoanDetailsPage() {
   const { id } = useParams()
@@ -39,7 +41,7 @@ export default function LoanDetailsPage() {
     }
   }
 
-  if (loading) return <CircularProgress aria-label="Loading loan" />
+  if (loading) return <LoadingState label="Loading loan" />
   if (error) return <Alert severity="error">{error}</Alert>
   if (!loan) return <Alert severity="info">Loan not found.</Alert>
 
@@ -56,7 +58,7 @@ export default function LoanDetailsPage() {
       />
       <Typography variant="h5" component="h2" mt={3} mb={1}>EMI Payment History</Typography>
       {payments.length === 0 ? (
-        <Alert severity="info">No EMI payments found.</Alert>
+        <EmptyState message="No EMI payments found." />
       ) : (
         <Stack spacing={1}>
           {payments.map((payment) => (

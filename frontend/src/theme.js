@@ -13,6 +13,16 @@ const theme = createTheme({
     fontFamily: '"Inter", "Segoe UI", Arial, sans-serif',
   },
   components: {
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      styleOverrides: {
+        root: { textTransform: 'none', minHeight: 40 },
+        containedPrimary: { '&:hover': { backgroundColor: '#1B4B70' } },
+      },
+    },
+    MuiLink: {
+      defaultProps: { underline: 'hover' },
+    },
     MuiCard: {
       styleOverrides: {
         root: { boxShadow: '0 2px 10px rgba(16, 42, 67, 0.08)' },

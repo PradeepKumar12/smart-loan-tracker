@@ -3,12 +3,14 @@ import {
   Alert,
   Box,
   Button,
-  CircularProgress,
   Stack,
   TextField,
   Typography,
 } from '@mui/material'
 import { createCard, getCards } from '../services/cardApi'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import EmptyState from '../components/EmptyState'
 
 export default function CreditCardsPage() {
   const [cards, setCards] = useState([])
@@ -77,7 +79,7 @@ export default function CreditCardsPage() {
     }
   }
 
-  if (loading) return <CircularProgress aria-label="Loading cards" />
+  if (loading) return <LoadingState label="Loading cards" />
 
   return (
     <Box>
@@ -96,7 +98,7 @@ export default function CreditCardsPage() {
         </Stack>
       </Box>
       {cards.length === 0 ? (
-        <Alert severity="info">No credit cards found.</Alert>
+        <EmptyState message="No credit cards found." />
       ) : (
         <Stack spacing={1}>
           {cards.map((card) => (

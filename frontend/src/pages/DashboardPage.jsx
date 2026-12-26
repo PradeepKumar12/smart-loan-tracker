@@ -3,7 +3,6 @@ import {
   Alert,
   Box,
   Button,
-  CircularProgress,
   Grid,
   Paper,
   Stack,
@@ -30,6 +29,7 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 import { getDashboard } from '../services/dashboardApi'
+import LoadingState from '../components/LoadingState'
 
 const inr = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -92,7 +92,7 @@ export default function DashboardPage() {
     load('')
   }, [])
 
-  if (loading) return <CircularProgress aria-label="Loading dashboard" />
+  if (loading) return <LoadingState label="Loading dashboard" />
   if (error) return <Alert severity="error">{error}</Alert>
   if (!dashboard) return <Alert severity="info">No dashboard data available.</Alert>
 

@@ -30,6 +30,7 @@ import CreditCardsPage from './pages/CreditCardsPage'
 import CardPaymentsPage from './pages/CardPaymentsPage'
 import DashboardPage from './pages/DashboardPage'
 import AnnualSummaryPage from './pages/AnnualSummaryPage'
+import SettingsPage from './pages/SettingsPage'
 
 const drawerWidth = 256
 
@@ -91,6 +92,22 @@ function AppShell() {
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh' }}>
       <CssBaseline />
+      <Box
+        component="a"
+        href="#main-content"
+        sx={{
+          position: 'absolute',
+          left: -9999,
+          top: 8,
+          zIndex: 2000,
+          bgcolor: 'background.paper',
+          px: 2,
+          py: 1,
+          '&:focus': { left: 8 },
+        }}
+      >
+        Skip to main content
+      </Box>
       <AppBar
         position="fixed"
         sx={{ zIndex: (currentTheme) => currentTheme.zIndex.drawer + 1 }}
@@ -124,7 +141,12 @@ function AppShell() {
           {drawer}
         </Drawer>
       </Box>
-      <Box component="main" sx={{ flexGrow: 1, p: { xs: 2, md: 3 }, mt: 8 }}>
+      <Box
+        id="main-content"
+        component="main"
+        tabIndex={-1}
+        sx={{ flexGrow: 1, p: { xs: 2, md: 3 }, mt: 8, minWidth: 0 }}
+      >
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/loans" element={<LoansPage />} />
@@ -134,7 +156,7 @@ function AppShell() {
           <Route path="/cards" element={<CreditCardsPage />} />
           <Route path="/card-payments" element={<CardPaymentsPage />} />
           <Route path="/annual-summary" element={<AnnualSummaryPage />} />
-          <Route path="/settings" element={<PlaceholderPage title="Settings" />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<PlaceholderPage title="Page not found" />} />
         </Routes>
       </Box>

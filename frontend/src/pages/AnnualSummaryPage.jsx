@@ -3,7 +3,6 @@ import {
   Alert,
   Box,
   Button,
-  CircularProgress,
   MenuItem,
   Paper,
   Stack,
@@ -17,6 +16,9 @@ import {
 } from '@mui/material'
 import { getAnnualReport } from '../services/annualReportApi'
 import { getLoans } from '../services/loanApi'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import EmptyState from '../components/EmptyState'
 
 const inr = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -54,8 +56,8 @@ export default function AnnualSummaryPage() {
     load()
   }, [])
 
-  if (loading) return <CircularProgress aria-label="Loading annual summary" />
-  if (error) return <Alert severity="error">{error}</Alert>
+  if (loading) return <LoadingState label="Loading annual summary" />
+  if (error) return <ErrorState message={error} onRetry={load} />
   if (!report) return <Alert severity="info">No annual summary available.</Alert>
 
   const banks = [...new Set(loans.map((loan) => loan.bank).filter(Boolean))]
@@ -120,7 +122,7 @@ export default function AnnualSummaryPage() {
       </Stack>
 
       {report.months.length === 0 ? (
-        <Alert severity="info">No monthly data available.</Alert>
+        <EmptyState message="No monthly data available." />
       ) : (
         <Paper sx={{ overflowX: 'auto' }}>
           <Table size="small">

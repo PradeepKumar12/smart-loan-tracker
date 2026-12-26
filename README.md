@@ -100,6 +100,10 @@ Phase 7 provides `GET /api/dashboard?month=YYYY-MM`. The dashboard reports all e
 
 Phase 8 provides `GET /api/reports/annual?fy=2026&loanId=&bank=`. FY 2026 covers 1 April 2026 through 31 March 2027. The report groups loan and card activity by obligation month, shows future months as scheduled, and excludes pre-tracking unpaid obligations.
 
+## UI polish
+
+Phase 9 provides the Settings page, shared loading/error/empty components, responsive navigation, keyboard skip navigation and accessible page labels. Settings shows only connection status and non-secret preferences; credentials remain hidden.
+
 ## Run the backend
 
 ```powershell

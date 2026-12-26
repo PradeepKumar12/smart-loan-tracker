@@ -3,7 +3,6 @@ import {
   Alert,
   Box,
   Button,
-  CircularProgress,
   MenuItem,
   Stack,
   TextField,
@@ -11,6 +10,9 @@ import {
 } from '@mui/material'
 import { Link as RouterLink } from 'react-router-dom'
 import { getLoans } from '../services/loanApi'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import EmptyState from '../components/EmptyState'
 
 export default function LoansPage() {
   const [loans, setLoans] = useState([])
@@ -35,8 +37,8 @@ export default function LoansPage() {
     load()
   }, [status])
 
-  if (loading) return <CircularProgress aria-label="Loading loans" />
-  if (error) return <Alert severity="error">{error}</Alert>
+  if (loading) return <LoadingState label="Loading loans" />
+  if (error) return <ErrorState message={error} onRetry={load} />
 
   return (
     <Box>
@@ -55,7 +57,7 @@ export default function LoansPage() {
         <Button variant="outlined" onClick={load}>Apply</Button>
       </Stack>
       {loans.length === 0 ? (
-        <Alert severity="info">No loans found.</Alert>
+        <EmptyState message="No loans found." />
       ) : (
         <Stack spacing={1}>
           {loans.map((loan) => (
