@@ -29,6 +29,7 @@ import EMIPaymentsPage from './pages/EMIPaymentsPage'
 import CreditCardsPage from './pages/CreditCardsPage'
 import CardPaymentsPage from './pages/CardPaymentsPage'
 import DashboardPage from './pages/DashboardPage'
+import AnnualSummaryPage from './pages/AnnualSummaryPage'
 
 const drawerWidth = 256
 
@@ -132,7 +133,7 @@ function AppShell() {
           <Route path="/emi-payments" element={<EMIPaymentsPage />} />
           <Route path="/cards" element={<CreditCardsPage />} />
           <Route path="/card-payments" element={<CardPaymentsPage />} />
-          <Route path="/annual-summary" element={<PlaceholderPage title="Annual Summary" />} />
+          <Route path="/annual-summary" element={<AnnualSummaryPage />} />
           <Route path="/settings" element={<PlaceholderPage title="Settings" />} />
           <Route path="*" element={<PlaceholderPage title="Page not found" />} />
         </Routes>

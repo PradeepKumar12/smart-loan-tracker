@@ -96,6 +96,10 @@ Phase 6 provides `GET`, `POST`, `PUT` and `DELETE` operations for `/api/cards` a
 
 Phase 7 provides `GET /api/dashboard?month=YYYY-MM`. The dashboard reports all eight KPI values, four charts and four tables. The selected month defaults to the Asia/Kolkata current month. EMI and card calculated values are labeled in the UI. Outstanding principal is shown as Not Available. Card bills are entered as inclusive of carried-forward unpaid balance.
 
+## Annual summary API
+
+Phase 8 provides `GET /api/reports/annual?fy=2026&loanId=&bank=`. FY 2026 covers 1 April 2026 through 31 March 2027. The report groups loan and card activity by obligation month, shows future months as scheduled, and excludes pre-tracking unpaid obligations.
+
 ## Run the backend
 
 ```powershell
