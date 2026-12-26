@@ -1,6 +1,9 @@
 package com.loantracker.config;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.List;
+import java.util.function.Supplier;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -16,10 +19,15 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.security.web.csrf.CsrfTokenRequestHandler;
 import org.springframework.security.web.csrf.XorCsrfTokenRequestAttributeHandler;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 public class SecurityConfig {
@@ -80,9 +88,26 @@ public class SecurityConfig {
         csrfRepository.setCookieName("XSRF-TOKEN");
         csrfRepository.setHeaderName("X-XSRF-TOKEN");
 
-        XorCsrfTokenRequestAttributeHandler csrfHandler =
-                new XorCsrfTokenRequestAttributeHandler();
-        csrfHandler.setCsrfRequestAttributeName(null);
+        XorCsrfTokenRequestAttributeHandler xorHandler = new XorCsrfTokenRequestAttributeHandler();
+        xorHandler.setCsrfRequestAttributeName(null);
+        CsrfTokenRequestHandler csrfHandler = new CsrfTokenRequestHandler() {
+            @Override
+            public void handle(HttpServletRequest request, HttpServletResponse response,
+                    Supplier<CsrfToken> csrfToken) {
+                xorHandler.handle(request, response, csrfToken);
+            }
+
+            @Override
+            public String resolveCsrfTokenValue(HttpServletRequest request, CsrfToken csrfToken) {
+                String header = request.getHeader(csrfToken.getHeaderName());
+                if (header != null && MessageDigest.isEqual(
+                        header.getBytes(StandardCharsets.UTF_8),
+                        csrfToken.getToken().getBytes(StandardCharsets.UTF_8))) {
+                    return header;
+                }
+                return xorHandler.resolveCsrfTokenValue(request, csrfToken);
+            }
+        };
 
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))

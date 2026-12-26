@@ -196,6 +196,12 @@ This is a single-user session application.
 - CSRF header: `X-XSRF-TOKEN`
 - Axios uses credentials and the XSRF token header
 
+For an API client, first call `GET /api/auth/csrf` and retain the `XSRF-TOKEN`
+cookie. Send that cookie and either its value or the response's `csrfToken` value
+in the `X-XSRF-TOKEN` header for login and other mutating requests. Retain the
+session cookie after login for authenticated requests. Use the same hostname
+for the CSRF request and subsequent requests.
+
 After logout or session expiry, React redirects the expired session to login. Anonymous protected API requests return HTTP 401.
 
 ## REST API
