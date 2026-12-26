@@ -123,6 +123,22 @@ $env:APP_SESSION_COOKIE_SECURE="false"
 
 Protected `/api/**` endpoints require a session. The frontend sends cookies and the `X-XSRF-TOKEN` header through the local cross-origin setup. Use HTTPS and set `APP_SESSION_COOKIE_SECURE=true` for deployment.
 
+## Testing
+
+Run the complete local suites:
+
+```powershell
+cd backend
+.\mvnw.cmd verify
+
+cd ../frontend
+npm.cmd test -- --run
+npm.cmd run build
+npm.cmd audit --omit=dev
+```
+
+Live Google Sheets integration tests are disabled by default. Set `GOOGLE_TEST_SHEET_ID` only for an explicitly approved separate test spreadsheet. The test guard refuses to run if `GOOGLE_TEST_SHEET_ID` equals `GOOGLE_SHEET_ID`, and it performs no live call unless the integration test is explicitly implemented and approved.
+
 ## Run the backend
 
 ```powershell

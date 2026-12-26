@@ -17,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.google.api.client.googleapis.json.GoogleJsonResponseException;
 import com.google.api.services.sheets.v4.Sheets;
 import com.google.api.services.sheets.v4.model.ValueRange;
+import com.google.api.services.sheets.v4.model.AppendValuesResponse;
 import com.loantracker.config.GoogleSheetsConfig.GoogleSheetProperties;
 
 @ExtendWith(MockitoExtension.class)
@@ -99,5 +100,29 @@ class GoogleSheetsServiceTests {
 
         assertEquals(List.of(List.of("loan-1")), service.read("Loans!A1:J"));
         verify(get, org.mockito.Mockito.times(2)).execute();
+    }
+
+    @Test
+    void appendUsesRawValueInputOption() throws Exception {
+        when(sheets.spreadsheets()).thenReturn(spreadsheets);
+        when(spreadsheets.values()).thenReturn(values);
+
+        Sheets.Spreadsheets.Values.Append append =
+                org.mockito.Mockito.mock(Sheets.Spreadsheets.Values.Append.class);
+        when(values.append(
+                org.mockito.Mockito.eq("sheet-1"),
+                org.mockito.Mockito.eq("Loans!A:J"),
+                org.mockito.ArgumentMatchers.any(ValueRange.class)))
+                .thenReturn(append);
+        when(append.setValueInputOption("RAW")).thenReturn(append);
+        when(append.execute()).thenReturn(new AppendValuesResponse());
+
+        GoogleSheetsService service = new GoogleSheetsService(
+                sheets,
+                new GoogleSheetProperties("sheet-1"));
+        service.append("Loans!A:J", List.of(List.of("=SUM(A1:A2)", "Loan")));
+
+        verify(append).setValueInputOption("RAW");
+        verify(append).execute();
     }
 }

@@ -107,6 +107,40 @@ class PaymentServiceTests {
                         null, BigDecimal.ZERO, null, null)));
     }
 
+    @Test
+    void rejectsUnknownLoan() throws Exception {
+        UUID loanId = UUID.randomUUID();
+        UUID paymentId = UUID.randomUUID();
+        YearMonth month = YearMonth.of(2026, 12);
+        when(paymentRepository.findById(paymentId)).thenReturn(Optional.empty());
+        when(loanRepository.findById(loanId)).thenReturn(Optional.empty());
+
+        PaymentService service = new PaymentService(paymentRepository, loanRepository);
+
+        ApiException exception = assertThrows(ApiException.class,
+                () -> service.create(request(
+                        paymentId, loanId, month, new BigDecimal("1000"))));
+        assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
+    }
+
+    @Test
+    void rejectsDuplicateIdWithDifferentData() throws Exception {
+        UUID loanId = UUID.randomUUID();
+        UUID paymentId = UUID.randomUUID();
+        YearMonth month = YearMonth.of(2026, 12);
+        Payment existing = payment(
+                paymentId, loanId, month,
+                new BigDecimal("10000"), new BigDecimal("1000"), "PARTIAL");
+        when(paymentRepository.findById(paymentId)).thenReturn(Optional.of(existing));
+
+        PaymentService service = new PaymentService(paymentRepository, loanRepository);
+
+        ApiException exception = assertThrows(ApiException.class,
+                () -> service.create(request(
+                        paymentId, loanId, month, new BigDecimal("2000"))));
+        assertEquals(HttpStatus.CONFLICT, exception.getStatus());
+    }
+
     private PaymentRequest request(
             UUID id,
             UUID loanId,
