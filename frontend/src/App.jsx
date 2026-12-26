@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   AppBar,
   Box,
+  Button,
   CssBaseline,
   Drawer,
   IconButton,
@@ -31,6 +32,8 @@ import CardPaymentsPage from './pages/CardPaymentsPage'
 import DashboardPage from './pages/DashboardPage'
 import AnnualSummaryPage from './pages/AnnualSummaryPage'
 import SettingsPage from './pages/SettingsPage'
+import LoginPage from './pages/LoginPage'
+import { getMe, logout } from './services/authApi'
 
 const drawerWidth = 256
 
@@ -55,7 +58,7 @@ function PlaceholderPage({ title }) {
   )
 }
 
-function AppShell() {
+function AppShell({ onLogout }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const isDesktop = useMediaQuery(theme.breakpoints.up('md'))
 
@@ -127,6 +130,13 @@ function AppShell() {
           <Typography variant="h6" noWrap component="div">
             Finance Tracker
           </Typography>
+          <Button
+            color="inherit"
+            onClick={onLogout}
+            sx={{ ml: 'auto' }}
+          >
+            Logout
+          </Button>
         </Toolbar>
       </AppBar>
       <Box component="nav" sx={{ width: { md: drawerWidth }, flexShrink: { md: 0 } }}>
@@ -165,10 +175,42 @@ function AppShell() {
 }
 
 export default function App() {
+  const [authenticated, setAuthenticated] = useState(null)
+
+  useEffect(() => {
+    getMe()
+      .then((result) => setAuthenticated(result.authenticated))
+      .catch(() => setAuthenticated(false))
+
+    const handleUnauthorized = () => setAuthenticated(false)
+    window.addEventListener('loantracker:unauthorized', handleUnauthorized)
+    return () => window.removeEventListener('loantracker:unauthorized', handleUnauthorized)
+  }, [])
+
+  const handleLogout = async () => {
+    try {
+      await logout()
+    } finally {
+      setAuthenticated(false)
+    }
+  }
+
+  if (authenticated === null) {
+    return null
+  }
+
+  if (!authenticated) {
+    return (
+      <ThemeProvider theme={theme}>
+        <LoginPage onAuthenticated={() => setAuthenticated(true)} />
+      </ThemeProvider>
+    )
+  }
+
   return (
     <ThemeProvider theme={theme}>
       <BrowserRouter>
-        <AppShell />
+        <AppShell onLogout={handleLogout} />
       </BrowserRouter>
     </ThemeProvider>
   )

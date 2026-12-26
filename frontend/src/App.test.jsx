@@ -6,10 +6,17 @@ vi.mock('./services/dashboardApi', () => ({
   getDashboard: vi.fn(),
 }))
 
+vi.mock('./services/authApi', () => ({
+  getMe: vi.fn(),
+  logout: vi.fn(),
+}))
+
 import { getDashboard } from './services/dashboardApi'
+import { getMe } from './services/authApi'
 
 describe('App', () => {
   beforeEach(() => {
+    getMe.mockResolvedValue({ authenticated: true, username: 'test-admin' })
     getDashboard.mockResolvedValue({
       month: '2026-12',
       kpis: {
@@ -42,7 +49,7 @@ describe('App', () => {
   it('renders the responsive application navigation', async () => {
     render(<App />)
 
-    expect(screen.getByText('Smart Loan Tracker')).toBeInTheDocument()
+    expect(await screen.findByText('Smart Loan Tracker')).toBeInTheDocument()
     expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
   })
 })

@@ -104,6 +104,25 @@ Phase 8 provides `GET /api/reports/annual?fy=2026&loanId=&bank=`. FY 2026 covers
 
 Phase 9 provides the Settings page, shared loading/error/empty components, responsive navigation, keyboard skip navigation and accessible page labels. Settings shows only connection status and non-secret preferences; credentials remain hidden.
 
+## Authentication
+
+Set `APP_USERNAME` and `APP_PASSWORD_HASH` in the backend environment. `APP_PASSWORD_HASH` must be a BCrypt hash, not the plain password. Generate the hash locally without sending the password to chat:
+
+```powershell
+python -m pip install --user bcrypt
+python -c "import bcrypt,getpass; print(bcrypt.hashpw(getpass.getpass('Password: ').encode(), bcrypt.gensalt(rounds=12)).decode())"
+```
+
+Then set only the hash:
+
+```powershell
+$env:APP_USERNAME="admin"
+$env:APP_PASSWORD_HASH="<bcrypt hash>"
+$env:APP_SESSION_COOKIE_SECURE="false"
+```
+
+Protected `/api/**` endpoints require a session. The frontend sends cookies and the `X-XSRF-TOKEN` header through the local cross-origin setup. Use HTTPS and set `APP_SESSION_COOKIE_SECURE=true` for deployment.
+
 ## Run the backend
 
 ```powershell
